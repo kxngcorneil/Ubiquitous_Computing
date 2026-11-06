@@ -20,7 +20,7 @@ public class motionService extends Service implements SensorEventListener {
     private SensorManager sensorManager;
     private Sensor accelerometer;
 
-    private static final String CHANNEL_ID = "motion_channel";
+    private String CHANNEL_ID = "motion_channel";
 
     @Override
     public void onCreate() {

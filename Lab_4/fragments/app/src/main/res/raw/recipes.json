@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Chicken Curry",
+    "ingredients": ["Chicken", "Onion", "Curry Powder", "Rice"],
+    "method": "Fry the onion and chicken. Add curry powder and cook. Serve with rice."
+  },
+  {
+    "name": "Beef Burger",
+    "ingredients": ["Beef", "Burger Bun", "Cheese", "Lettuce"],
+    "method": "Cook the beef. Add cheese and place inside the bun with lettuce."
+  },
+  {
+    "name": "Pancakes",
+    "ingredients": ["Flour", "Eggs", "Milk", "Sugar"],
+    "method": "Mix all ingredients. Pour into a pan and cook both sides."
+  },
+  {
+    "name": "Pizza",
+    "ingredients": ["Pizza Base", "Tomato Sauce", "Cheese", "Pepperoni"],
+    "method": "Spread sauce over the base. Add toppings and bake until cooked."
+  },
+  {
+    "name": "Chocolate Cake",
+    "ingredients": ["Flour", "Sugar", "Cocoa Powder", "Eggs"],
+    "method": "Mix all ingredients. Pour into a cake tin and bake until cooked."
+  }
+]
