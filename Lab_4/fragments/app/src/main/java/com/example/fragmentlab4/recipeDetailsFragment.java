@@ -8,6 +8,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Button;
+import android.content.res.Configuration;
+
+import android.widget.Button;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -21,6 +25,7 @@ public class recipeDetailsFragment  extends Fragment {
     private static final String ARG_PARAM1 = "name";
     private static final String ARG_PARAM2 = "ingredients";
     private static final String ARG_PARAM3 = "method";
+
 
     // TODO: Rename and change types of parameters
     private String mParam1;
@@ -46,8 +51,8 @@ public class recipeDetailsFragment  extends Fragment {
         Bundle args = new Bundle();
 
         args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM1, param2);
-        args.putString(ARG_PARAM1, param3);
+        args.putString(ARG_PARAM2, param2);
+        args.putString(ARG_PARAM3, param3);
 
         fragment.setArguments(args);
         return fragment;
@@ -66,7 +71,7 @@ public class recipeDetailsFragment  extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
+
         return inflater.inflate(R.layout.fragment_recipe_details, container, false);
     }
 
@@ -81,6 +86,26 @@ public class recipeDetailsFragment  extends Fragment {
         recipeName.setText(mParam1);
         ingredients.setText(mParam2);
         method.setText(mParam3);
+
+        Button backButton = view.findViewById(R.id.backButton);
+
+        backButton.setOnClickListener(v -> {
+
+            if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT) {
+
+                // if portriat close the details Activity
+                requireActivity().finish();
+
+            } else if(getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
+
+
+                getParentFragmentManager()
+                        .beginTransaction()
+                        .remove(this)
+                        .commit();
+
+            }
+        });
     }
 }
 

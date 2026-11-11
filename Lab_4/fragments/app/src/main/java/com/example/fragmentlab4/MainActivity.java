@@ -23,6 +23,8 @@ import android.widget.ListView;
 
 
 
+
+
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -31,83 +33,18 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        ArrayList<String> recipeNames = new ArrayList<>();
 
-        //Storing the json object
-        ArrayList<JSONObject> recipeData = new ArrayList<>();
-
-        try {
-
-            InputStream inputStream = getResources().openRawResource(R.raw.recipes);
-
-            BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
-
-            StringBuilder jsonText = new StringBuilder();
-            String line;
-
-            // read  file line by line
-            while ((line = reader.readLine()) != null) {
-                jsonText.append(line);
-            }
+        //only create fragment if activity being created for the first time
+        if (savedInstanceState == null) {
 
 
-            //  JSON text into an array
-            JSONArray recipes = new JSONArray(jsonText.toString());
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    //display recipeListFragment inside fragmentcontainer
+                    .replace(R.id.fragmentContainer, new recipeListFragment())
+                    .commit();
 
-
-            // loop  recipes
-            for (int i = 0; i < recipes.length(); i++) {
-
-                JSONObject recipe = recipes.getJSONObject(i);
-                String name = recipe.getString("name");
-                Log.d("Recipe", name);
-                recipeNames.add(name);
-                recipeData.add(recipe);
-            }
-
-        } catch (Exception e) {
-            Log.e("Recipe", "Error");
         }
 
-        ListView recipeListView = findViewById(R.id.recipeListView);
-        //display each name as a basic text view
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, recipeNames);
-        //put them into list view
-        recipeListView.setAdapter(adapter);
-
-        recipeListView.setOnItemClickListener((parent, view, position, id) -> {
-
-            // get  selected recipe
-            JSONObject selectedRecipe = recipeData.get(position);
-
-            try {
-                // grab recipe information
-                String name = selectedRecipe.getString("name");
-
-                JSONArray ingredients = selectedRecipe.getJSONArray("ingredients");
-
-                String method = selectedRecipe.getString("method");
-
-                //  information to log
-                Log.d("Selected Recipe", name);
-                Log.d("Ingredients", ingredients.toString());
-                Log.d("Method", method);
-
-            } catch (Exception e) {
-                Log.e("Recipe", "Error");
-            }
-
-        });
-
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.recipeListView), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-
-
-
-
-        });
     }
 }
