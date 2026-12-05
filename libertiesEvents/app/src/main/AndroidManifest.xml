@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -14,9 +16,17 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.LibertiesEvents">
+
+        <!-- Google Maps API key -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyC6LDkMQ9i7R8mjuOAkvTqSWFv5H4e6Zm0" />
+
+        <!-- Notification receiver -->
+        <receiver
+            android:name=".EventReminderReceiver"
+            android:exported="false" />
+
         <activity
             android:name=".MapActivity"
             android:exported="false" />
@@ -44,6 +54,14 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".MyActivitiesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".SurveyActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".AdminFeedbackActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

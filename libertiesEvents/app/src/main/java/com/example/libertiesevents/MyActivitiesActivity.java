@@ -1,6 +1,8 @@
 package com.example.libertiesevents;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.SurfaceView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
@@ -36,9 +38,16 @@ public class MyActivitiesActivity extends AppCompatActivity {
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         ArrayList<String> activityNames = new ArrayList<>();
+        ArrayList<String> activityIds = new ArrayList<>();
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, activityNames);
 
         myActivitiesList.setAdapter(adapter);
+        myActivitiesList.setOnItemClickListener((parent, view, posisiton, id) ->{
+
+            Intent intent = new Intent(MyActivitiesActivity.this, SurveyActivity.class);
+            intent.putExtra("listingId", activityIds.get(posisiton));
+            startActivity(intent);
+        });
 
         db.collection("subscriptions")
                 .whereEqualTo("userId", userId)
@@ -46,6 +55,7 @@ public class MyActivitiesActivity extends AppCompatActivity {
                 .addOnSuccessListener(result -> {
 
                     activityNames.clear();
+                    activityIds.clear();
 
                     if (result.isEmpty()) {
                         activityNames.add("Nothing registered for");
@@ -70,6 +80,7 @@ public class MyActivitiesActivity extends AppCompatActivity {
                                         activityNames.add(
                                                 title + " (" + type + ") - " + location
                                         );
+                                        activityIds.add(listing.getId());
 
                                         adapter.notifyDataSetChanged();
                                     }

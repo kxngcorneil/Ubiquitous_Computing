@@ -1,52 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/adminTitle"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".listingDetailsActivity">
+    android:padding="16dp"
+    tools:context=".ListingDetailsActivity">
 
     <Button
         android:id="@+id/backButton"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
         android:text="Back" />
 
     <TextView
         android:id="@+id/detailTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Event Title" />
+        android:layout_marginBottom="4dp"
+        android:text="Event Title"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/detailType"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Event type" />
+        android:layout_marginBottom="8dp"
+        android:text="Event Type"
+        android:textSize="14sp" />
 
     <TextView
         android:id="@+id/detailLocation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Location" />
+        android:layout_marginBottom="12dp"
+        android:text="Location"
+        android:textSize="16sp" />
 
     <TextView
         android:id="@+id/detailDescription"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Description" />
-
-    <Button
-        android:id="@+id/button"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Button" />
+        android:layout_height="0dp"
+        android:layout_marginBottom="16dp"
+        android:layout_weight="1"
+        android:text="Description"
+        android:textSize="15sp" />
 
     <Button
         android:id="@+id/eventRegisterButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Register for event" />
+        android:layout_marginBottom="8dp"
+        android:text="Register for Event" />
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Leave Feedback" />
+
 </LinearLayout>
